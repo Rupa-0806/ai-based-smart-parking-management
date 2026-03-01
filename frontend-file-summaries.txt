@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with dark urban tech theme using OKLCH color system, Space Grotesk + Inter fonts, neon teal accent colors, slot status utility classes (available/occupied/reserved), glow effects, and smooth transitions.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Space Grotesk/Inter font families, neon teal brand colors, slot status color tokens, glow box-shadow utilities, and custom border radius scale.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for parking lots, slots, reservations, and price calculation; includes localStorage helpers for tracking lot/slot metadata and reservation records since the backend lacks list/query endpoints.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup (dashboard, my-reservations, admin routes), ThemeProvider (dark mode), and Sonner Toaster; all routes wrapped in Layout via root route.",
+  "frontend/src/components/Layout.tsx": "App shell with sticky header (logo, nav links, live indicator), responsive mobile nav, main content area, and branded footer with caffeine.ai attribution.",
+  "frontend/src/components/SlotGrid.tsx": "Reusable grid of color-coded parking slot indicators with tooltips showing slot ID, status, and price; clickable for available slots.",
+  "frontend/src/components/ParkingLotCard.tsx": "Card displaying a parking lot with name, location, available count, occupancy stats, and an interactive SlotGrid for reservations.",
+  "frontend/src/components/OccupancyStats.tsx": "Statistics summary component showing total/available/occupied/reserved slot counts and occupancy percentage with color-coded metric cards.",
+  "frontend/src/components/ReservationModal.tsx": "Dialog for reserving a parking slot with duration slider (1-12h), dynamic price calculation, time range display, and confirmation flow.",
+  "frontend/src/components/SlotStatusToggle.tsx": "Admin toggle component for individual slot status with status badge, switch control, and loading state.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard with hero banner, parking lot grid, auto-refresh, add lot dialog, and reservation modal integration.",
+  "frontend/src/pages/MyReservations.tsx": "Reservations page listing active and past reservations with stats, cancel functionality, and confirmation dialog. Fixed conflicting `text-muted-foreground`/`text-neon` classes on line 229 by keeping only `text-neon` for the active reservations count badge.",
+  "frontend/src/pages/AdminPanel.tsx": "Admin panel with AI camera simulation, occupancy stats, slot search/filter, and status toggle controls for all parking slots."
+}

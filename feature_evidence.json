@@ -1,0 +1,89 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-real-time-parking-availability-dashboard-page-showing-all-parking-lots-with-a-visual-grid-of-their-slots-each-slot-should-be-color-coded-green-for-available-red-for-occupied-and-yellow-for-reserved-display-the-total-available-slots-count-per-lot-prominently-auto-refresh-the-availability-data-every-30-seconds-to-simulate-real-time-updates",
+      "featureTitle": "Build a real-time parking availability dashboard page showing all parking lots with a visual grid of their slots. Each slot should be color-coded: green for available, red for occupied, and yellow for reserved. Display the total available slots count per lot prominently. Auto-refresh the availability data every 30 seconds to simulate real-time updates.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ParkingLotCard.tsx",
+        "frontend/src/components/SlotGrid.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-parking-slot-reservation-flow-when-a-user-clicks-an-available-slot-show-a-reservation-modal-with-slot-details-time-selection-start-and-end-time-duration-and-a-dynamically-calculated-price-the-price-should-update-as-the-user-changes-the-duration-on-confirmation-call-the-backend-to-create-the-reservation-and-update-the-slot-status-in-the-ui-allow-users-to-view-and-cancel-their-active-reservations-from-a-my-reservations-section",
+      "featureTitle": "Build a parking slot reservation flow: when a user clicks an available slot, show a reservation modal with slot details, time selection (start and end time/duration), and a dynamically calculated price. The price should update as the user changes the duration. On confirmation, call the backend to create the reservation and update the slot status in the UI. Allow users to view and cancel their active reservations from a 'My Reservations' section.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ReservationModal.tsx",
+        "frontend/src/pages/Dashboard.tsx",
+        "frontend/src/pages/MyReservations.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-simulated-ai-camera-detection-panel-admin-view-that-displays-a-list-of-parking-slots-with-a-toggle-to-manually-mark-slots-as-occupied-or-available-simulating-what-a-real-computer-vision-system-would-update-include-a-summary-statistics-bar-showing-total-slots-occupied-count-available-count-and-current-average-occupancy-percentage-across-all-lots",
+      "featureTitle": "Build a simulated AI camera detection panel (admin view) that displays a list of parking slots with a toggle to manually mark slots as occupied or available, simulating what a real computer vision system would update. Include a summary statistics bar showing total slots, occupied count, available count, and current average occupancy percentage across all lots.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/OccupancyStats.tsx",
+        "frontend/src/components/SlotStatusToggle.tsx",
+        "frontend/src/pages/AdminPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-sleek-modern-urban-tech-visual-theme-across-the-entire-app-use-a-dark-background-palette-deep-charcoal-or-near-black-with-bright-accent-colors-neon-teal-or-electric-green-to-evoke-a-smart-city-aesthetic-use-clean-sans-serif-typography-card-based-layouts-with-subtle-glows-and-smooth-transitions-apply-this-theme-consistently-across-all-pages-and-components",
+      "featureTitle": "Apply a sleek, modern urban tech visual theme across the entire app. Use a dark background palette (deep charcoal or near-black) with bright accent colors (neon teal or electric green) to evoke a smart-city aesthetic. Use clean sans-serif typography, card-based layouts with subtle glows, and smooth transitions. Apply this theme consistently across all pages and components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

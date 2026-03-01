@@ -1,0 +1,129 @@
+{
+  "kind": "build_request",
+  "title": "AI-Based Smart Parking Management System",
+  "projectName": "SmartPark AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor to manage parking lots, individual parking slots (with status: available, occupied, reserved), reservations (user ID, slot ID, start time, end time, price), and a dynamic pricing configuration (base price, demand multiplier). Expose functions to: query all parking lots with slot availability counts, query slots by lot ID, create/cancel a reservation, and calculate current price for a slot based on occupancy rate.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "App-based real-time parking availability",
+          "Reservation system",
+          "Dynamic pricing model"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Parking lot and slot data structures are defined with appropriate fields including status tracking.",
+        "Reservation creation validates that the target slot is available and returns a confirmation with total price.",
+        "Reservation cancellation marks the slot as available again.",
+        "Dynamic pricing function increases price when occupancy exceeds a configurable threshold (e.g., >70% full).",
+        "All query functions return up-to-date slot availability counts."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a real-time parking availability dashboard page showing all parking lots with a visual grid of their slots. Each slot should be color-coded: green for available, red for occupied, and yellow for reserved. Display the total available slots count per lot prominently. Auto-refresh the availability data every 30 seconds to simulate real-time updates.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "App-based real-time parking availability",
+          "AI camera to detect empty parking slots"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays all parking lots with their slot grid visualizations.",
+        "Available slots are green, occupied slots are red, reserved slots are yellow.",
+        "Available slot count is displayed prominently for each lot.",
+        "Data refreshes automatically every 30 seconds.",
+        "Loading and error states are handled gracefully."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a parking slot reservation flow: when a user clicks an available slot, show a reservation modal with slot details, time selection (start and end time/duration), and a dynamically calculated price. The price should update as the user changes the duration. On confirmation, call the backend to create the reservation and update the slot status in the UI. Allow users to view and cancel their active reservations from a 'My Reservations' section.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Reservation system",
+          "Dynamic pricing model"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking an available slot opens a reservation modal with time picker and price preview.",
+        "Price updates dynamically as the user adjusts duration.",
+        "Submitting the form creates a reservation in the backend and marks the slot as reserved.",
+        "'My Reservations' section lists all active reservations for the current user.",
+        "Cancelling a reservation from the list updates the slot back to available."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a simulated AI camera detection panel (admin view) that displays a list of parking slots with a toggle to manually mark slots as occupied or available, simulating what a real computer vision system would update. Include a summary statistics bar showing total slots, occupied count, available count, and current average occupancy percentage across all lots.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "AI camera to detect empty parking slots",
+          "Computer Vision"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin panel lists all parking slots with their current status.",
+        "Each slot has a toggle to flip its status between available and occupied.",
+        "Status changes persist to the backend and are reflected on the main dashboard.",
+        "Summary statistics bar accurately reflects current occupancy across all lots.",
+        "Admin panel is accessible via a dedicated route (e.g., /admin)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a sleek, modern urban tech visual theme across the entire app. Use a dark background palette (deep charcoal or near-black) with bright accent colors (neon teal or electric green) to evoke a smart-city aesthetic. Use clean sans-serif typography, card-based layouts with subtle glows, and smooth transitions. Apply this theme consistently across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use a consistent dark background with bright accent color highlights.",
+        "Cards and panels have subtle glow or border effects in the accent color.",
+        "Typography is clean and legible across all screen sizes.",
+        "Color-coded slot indicators (green/red/yellow) remain clearly distinguishable against the dark background.",
+        "Transitions and hover effects feel smooth and polished."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not integrate real external Computer Vision APIs or camera hardware — simulate AI camera detection with manual toggle controls in the admin panel.",
+    "Do not use any external database; all data must be stored in the Motoko backend actor stable state.",
+    "Do not integrate external payment gateways for dynamic pricing — price calculation is display-only within the app."
+  ],
+  "nonGoals": [
+    "Real-time WebSocket or push notification support for instant slot updates.",
+    "Mobile native app (iOS/Android) — web app only.",
+    "Integration with actual IP cameras or Computer Vision cloud services (e.g., AWS Rekognition).",
+    "User authentication via Internet Identity for this initial build.",
+    "Multi-city or map-based geographic parking search."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Top-down aerial illustration of a smart parking lot with color-coded parking spaces and digital overlay grid lines on a dark background (parking-lot-hero.dim_1200x400.png)",
+      "Minimalist car icon silhouette in neon teal on a transparent dark background (car-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

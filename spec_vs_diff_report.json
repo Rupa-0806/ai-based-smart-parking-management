@@ -1,0 +1,113 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T14:17:16.551Z",
+  "summary": "The diff implements most of the required features across backend and frontend. The core parking management backend (REQ-1), dashboard with slot grid (REQ-2), reservation flow (REQ-3), admin panel with toggles and stats (REQ-4), and dark urban tech theme (REQ-5) are all present. However, several specific acceptance criteria are missing or partially implemented: the backend lacks dynamic pricing logic based on occupancy thresholds, stable state declarations, a dedicated query-all-lots endpoint, and reservation cancellation does not properly mark slots as available. The auto-refresh timer does not trigger actual data refetch.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Dynamic pricing function increases price when occupancy exceeds a configurable threshold (e.g., >70% full).",
+      "reason": "The backend calculatePrice function simply multiplies durationHours * pricePerHour with no demand multiplier or occupancy-based threshold logic. There is no dynamic pricing configuration data structure or occupancy check.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All data must be stored in Motoko backend actor stable state.",
+      "reason": "The backend declares parkingLots, parkingSlots, reservations, and counter maps using Map.empty() but they are not declared as 'stable var', meaning data will be lost on canister upgrade.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Query all parking lots with slot availability counts.",
+      "reason": "The backend has no getAllLots or similar endpoint. The frontend works around this by storing lot metadata in localStorage, which means the backend does not fulfill this requirement directly.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Reservation cancellation marks the slot as available again.",
+      "reason": "The cancelReservation function removes the reservation record but contains a comment stating no slot status update is needed and does NOT update the slot status back to available.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Reservation creation sets the slot status to reserved after confirming availability.",
+      "reason": "The reserveSlot function checks availability and returns price, but never updates the slot status in parkingSlots to reserved, so subsequent queries will still show the slot as available.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Data refreshes automatically every 30 seconds.",
+      "reason": "The Dashboard sets an interval that updates lastRefresh state every 30 seconds but does not call refetch() inside the interval, so actual data is not automatically re-fetched from the backend.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Add Parking Lot dialog in the Dashboard allowing users to create new parking lots with name, location, and slot count.",
+      "reason": "The build request does not specify a user-facing UI for adding parking lots. This is an extra feature not requested.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "description": "Lot metadata and slot IDs stored in localStorage as a workaround for missing backend query endpoints.",
+      "reason": "The spec requires all data to be stored in the Motoko backend actor stable state. Using localStorage for lot and slot metadata was not requested and violates the no-external-database constraint.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Expired reservations view in My Reservations page with time-remaining countdown.",
+      "reason": "The spec only asks for active reservations listing and cancellation. Expired reservation tracking and countdown timers were not requested.",
+      "evidence": [
+        "frontend/src/pages/MyReservations.tsx"
+      ]
+    },
+    {
+      "description": "Internet Identity login hooks and AuthClient integration included in the codebase.",
+      "reason": "The build request explicitly states that user authentication via Internet Identity is a non-goal for this initial build. The useInternetIdentity hook and InternetIdentityProvider are fully implemented regardless.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/OccupancyStats.tsx",
+    "frontend/src/components/ParkingLotCard.tsx",
+    "frontend/src/components/ReservationModal.tsx",
+    "frontend/src/components/SlotGrid.tsx",
+    "frontend/src/components/SlotStatusToggle.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminPanel.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/MyReservations.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

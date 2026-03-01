@@ -1,0 +1,159 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AI-Based Smart Parking Management System - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build a real-time parking availability dashboard with color-coded slot grid and auto-refresh",
+      "acceptanceCriteria": [
+        "Dashboard displays all parking lots with their slot grid visualizations.",
+        "Available slots are green, occupied slots are red, reserved slots are yellow.",
+        "Available slot count is displayed prominently for each lot.",
+        "Data refreshes automatically every 30 seconds.",
+        "Loading and error states are handled gracefully."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create main parking availability dashboard page that fetches and displays all parking lots with slot grids. Implement auto-refresh logic using setInterval to poll backend every 30 seconds. Display loading spinner during initial fetch and error message on failure. Wire generated image parking-lot-hero.dim_1200x400.png from frontend/public/assets/generated/parking-lot-hero.dim_1200x400.png as hero banner."
+        },
+        {
+          "path": "frontend/src/components/ParkingLotCard.tsx",
+          "operation": "create",
+          "description": "Create card component to display a single parking lot with name, location, and available slot count. Include a grid of slot indicators color-coded by status: green (#00FF88 or neon teal) for available, red (#FF4444) for occupied, yellow (#FFD700) for reserved. Ensure colors remain distinguishable on dark background."
+        },
+        {
+          "path": "frontend/src/components/SlotGrid.tsx",
+          "operation": "create",
+          "description": "Create reusable slot grid component that renders parking slots as small colored boxes in a responsive grid layout. Each slot shows its status via background color. Make slots clickable to trigger reservation flow (handled by parent component)."
+        },
+        {
+          "path": "frontend/src/hooks/useParkingData.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch parking lot and slot data from backend using getAvailableSlots and getSlot methods. Implement polling logic with cleanup on unmount. Return loading state, error state, and parking data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /dashboard to render the Dashboard page. Ensure the dashboard is set as the default landing page or accessible from main navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build parking slot reservation flow with dynamic pricing and My Reservations section",
+      "acceptanceCriteria": [
+        "Clicking an available slot opens a reservation modal with time picker and price preview.",
+        "Price updates dynamically as the user adjusts duration.",
+        "Submitting the form creates a reservation in the backend and marks the slot as reserved.",
+        "'My Reservations' section lists all active reservations for the current user.",
+        "Cancelling a reservation from the list updates the slot back to available."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ReservationModal.tsx",
+          "operation": "create",
+          "description": "Create modal component that opens when user clicks an available parking slot. Display slot details (lot name, slot ID). Include time picker inputs for start time and duration (in hours). Call backend calculatePrice method dynamically as user adjusts duration and display the calculated price. On submit, call backend reserveSlot method and close modal on success. Handle validation and error states."
+        },
+        {
+          "path": "frontend/src/pages/MyReservations.tsx",
+          "operation": "create",
+          "description": "Create page to display all active reservations for the current user. List each reservation with slot ID, lot name, start time, end time, and price. Include a cancel button for each reservation that calls backend cancelReservation method and removes the reservation from the UI on success."
+        },
+        {
+          "path": "frontend/src/hooks/useReservation.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage reservation state and actions. Provide methods to create and cancel reservations by calling backend reserveSlot and cancelReservation. Manage loading and error states. Trigger dashboard data refresh after successful reservation or cancellation."
+        },
+        {
+          "path": "frontend/src/hooks/usePriceCalculation.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch dynamic price for a slot based on duration. Call backend calculatePrice method and debounce calls to avoid excessive backend requests as user adjusts duration slider."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /my-reservations to render the MyReservations page. Include a link in the main navigation or header to access My Reservations."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Wire ReservationModal component to open when user clicks an available slot in the slot grid. Pass selected slot details to the modal and refresh parking data after successful reservation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build simulated AI camera detection admin panel with slot status toggles and occupancy statistics",
+      "acceptanceCriteria": [
+        "Admin panel lists all parking slots with their current status.",
+        "Each slot has a toggle to flip its status between available and occupied.",
+        "Status changes persist to the backend and are reflected on the main dashboard.",
+        "Summary statistics bar accurately reflects current occupancy across all lots.",
+        "Admin panel is accessible via a dedicated route (e.g., /admin)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "create",
+          "description": "Create admin panel page that lists all parking slots from all lots with their current status. Display a toggle switch next to each slot to manually change its status between available and occupied (simulating AI camera detection). Include a summary statistics bar at the top showing total slots, occupied count, available count, and current average occupancy percentage across all lots. Refresh main dashboard data after status updates."
+        },
+        {
+          "path": "frontend/src/components/SlotStatusToggle.tsx",
+          "operation": "create",
+          "description": "Create toggle component for individual parking slot status. Display slot ID, current status, and a switch control. When toggled, update the slot status and persist the change. Show loading state during update and handle errors gracefully."
+        },
+        {
+          "path": "frontend/src/components/OccupancyStats.tsx",
+          "operation": "create",
+          "description": "Create statistics summary component to display total slots, occupied count, available count, reserved count, and average occupancy percentage. Use card layout with bright accent color highlights for key metrics."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminSlotManagement.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage admin slot status updates. Provide method to toggle slot status and calculate occupancy statistics from current slot data. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /admin to render the AdminPanel page. Include a link in the navigation to access the admin panel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply sleek, modern urban tech visual theme with dark background and bright accent colors across the entire app",
+      "acceptanceCriteria": [
+        "All pages use a consistent dark background with bright accent color highlights.",
+        "Cards and panels have subtle glow or border effects in the accent color.",
+        "Typography is clean and legible across all screen sizes.",
+        "Color-coded slot indicators (green/red/yellow) remain clearly distinguishable against the dark background.",
+        "Transitions and hover effects feel smooth and polished."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply dark background palette (deep charcoal #1a1a1a or near-black #0f0f0f) as the base background color. Define bright accent colors (neon teal #00FFA3 or electric green #39FF14) as CSS custom properties. Set clean sans-serif typography (e.g., Inter, Roboto) as the default font family. Add smooth transition properties globally for hover and focus states."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include custom dark background colors, neon accent colors (teal/green), and define glow effects using box-shadow utilities. Configure color palette for slot status indicators: available (green #00FF88), occupied (red #FF4444), reserved (yellow #FFD700). Ensure all colors have sufficient contrast against dark backgrounds."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper component that applies the dark background, provides a consistent header with navigation links (Dashboard, My Reservations, Admin), and uses the generated car-icon.dim_128x128.png from frontend/public/assets/generated/car-icon.dim_128x128.png as logo in the header. Apply card-based layout structure with subtle glow effects on hover."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent theme application across all pages. Verify all pages render within the themed layout."
+        }
+      ]
+    }
+  ]
+}

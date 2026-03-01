@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI-Based Smart Parking Management system using Computer Vision, Mobile App, and Cloud Database to detect empty parking slots, show real-time availability, enable reservations, and apply dynamic pricing.",
+  "architectural_notes": [
+    "Tech stack: Computer Vision (AI cameras) + Mobile App + Cloud Database",
+    "Real-time data sync between edge camera processing and cloud backend required",
+    "Mobile app serves as the primary user interface for availability and reservations"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Top-down aerial illustration of a smart parking lot with color-coded parking spaces and digital overlay grid lines on a dark background (parking-lot-hero.dim_1200x400.png)\n- Minimalist car icon silhouette in neon teal on a transparent dark background (car-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-real-time-parking-availability-dashboard-page-showing-all-parking-lots-with-a-visual-grid-of-their-slots-each-slot-should-be-color-coded-green-for-available-red-for-occupied-and-yellow-for-reserved-display-the-total-available-slots-count-per-lot-prominently-auto-refresh-the-availability-data-every-30-seconds-to-simulate-real-time-updates",
+      "title": "Build a real-time parking availability dashboard page showing all parking lots with a visual grid of their slots. Each slot should be color-coded: green for available, red for occupied, and yellow for reserved. Display the total available slots count per lot prominently. Auto-refresh the availability data every 30 seconds to simulate real-time updates.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-parking-slot-reservation-flow-when-a-user-clicks-an-available-slot-show-a-reservation-modal-with-slot-details-time-selection-start-and-end-time-duration-and-a-dynamically-calculated-price-the-price-should-update-as-the-user-changes-the-duration-on-confirmation-call-the-backend-to-create-the-reservation-and-update-the-slot-status-in-the-ui-allow-users-to-view-and-cancel-their-active-reservations-from-a-my-reservations-section",
+      "title": "Build a parking slot reservation flow: when a user clicks an available slot, show a reservation modal with slot details, time selection (start and end time/duration), and a dynamically calculated price. The price should update as the user changes the duration. On confirmation, call the backend to create the reservation and update the slot status in the UI. Allow users to view and cancel their active reservations from a 'My Reservations' section.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-simulated-ai-camera-detection-panel-admin-view-that-displays-a-list-of-parking-slots-with-a-toggle-to-manually-mark-slots-as-occupied-or-available-simulating-what-a-real-computer-vision-system-would-update-include-a-summary-statistics-bar-showing-total-slots-occupied-count-available-count-and-current-average-occupancy-percentage-across-all-lots",
+      "title": "Build a simulated AI camera detection panel (admin view) that displays a list of parking slots with a toggle to manually mark slots as occupied or available, simulating what a real computer vision system would update. Include a summary statistics bar showing total slots, occupied count, available count, and current average occupancy percentage across all lots.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-sleek-modern-urban-tech-visual-theme-across-the-entire-app-use-a-dark-background-palette-deep-charcoal-or-near-black-with-bright-accent-colors-neon-teal-or-electric-green-to-evoke-a-smart-city-aesthetic-use-clean-sans-serif-typography-card-based-layouts-with-subtle-glows-and-smooth-transitions-apply-this-theme-consistently-across-all-pages-and-components",
+      "title": "Apply a sleek, modern urban tech visual theme across the entire app. Use a dark background palette (deep charcoal or near-black) with bright accent colors (neon teal or electric green) to evoke a smart-city aesthetic. Use clean sans-serif typography, card-based layouts with subtle glows, and smooth transitions. Apply this theme consistently across all pages and components.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "AI camera-based detection of empty parking slots using Computer Vision",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Real-time parking availability display in mobile app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Parking slot reservation system via mobile app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Dynamic pricing model based on demand/availability",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend data model and actor to manage parking lots, individual parking slots (with status: available, occupied, reserved), reservations (user ID, slot ID, start time, end time, price), and a dynamic pricing configuration (base price, demand multiplier). Expose functions to: query all parking lots with slot availability counts, query slots by lot ID, create/cancel a reservation, and calculate current price for a slot based on occupancy rate.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AI-Based Smart Parking Management",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
